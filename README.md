@@ -18,7 +18,7 @@ go install github.com/sam28u/caching-proxy@latest
 
 ```
 
-*Note: If the command is not found after installation, ensure `$(go env GOPATH)/bin` is in your system PATH.*
+*Note: If the command is not found after installation, run `export PATH=$PATH:$(go env GOPATH)/bin` is in your terminal.*
 
 ### Build from Source
 
