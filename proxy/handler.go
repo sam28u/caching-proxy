@@ -12,7 +12,7 @@ import (
 
 func NewHandler(origin string, ramPath string, ssdPath string, ttl time.Duration) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		
+
 		if r.Method == http.MethodDelete && r.URL.Path == "/admin/clear-cache" {
 			cache.ClearAll(ramPath, ssdPath)
 			cache.EnsureDir(ramPath)
@@ -34,17 +34,17 @@ func NewHandler(origin string, ramPath string, ssdPath string, ttl time.Duration
 		ramFile := filepath.Join(ramPath, cacheKey)
 		ssdFile := filepath.Join(ssdPath, cacheKey)
 
-		if payload, err := cache.Read(ramFile); err == nil {
+		if payload, err := cache.Read(ramFile, ramPath, ssdPath); err == nil {
 			sendResponse(w, payload, "HIT-L1 (RAM)")
 			log.Printf("[HIT-L1] %s\n", targetUrl)
 			return
 		}
 
-		if payload, err := cache.Read(ssdFile); err == nil {
+		if payload, err := cache.Read(ssdFile, ramPath, ssdPath); err == nil {
 			sendResponse(w, payload, "HIT-L2 (SSD)")
 			log.Printf("[HIT-L2] %s\n", targetUrl)
 
-			cache.Write(ramFile, payload)
+			cache.Write(ramFile, payload) // Promote to RAM
 			return
 		}
 

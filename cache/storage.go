@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"os"
+	"path/filepath"
 	"time"
 )
 
@@ -27,7 +28,7 @@ func EnsureDir(path string) error {
 	return os.MkdirAll(path, 0755)
 }
 
-func Read(filePath string) (*Payload, error) {
+func Read(filePath string, ramDir string, ssdDir string) (*Payload, error) {
 	data, err := os.ReadFile(filePath)
 	if err != nil {
 		return nil, err
@@ -39,7 +40,9 @@ func Read(filePath string) (*Payload, error) {
 	}
 
 	if time.Now().After(payload.ExpiresAt) {
-		os.Remove(filePath)
+		key := filepath.Base(filePath)
+		os.Remove(filepath.Join(ramDir, key))
+		os.Remove(filepath.Join(ssdDir, key))
 		return nil, ErrExpired
 	}
 
@@ -53,7 +56,6 @@ func Write(filePath string, payload *Payload) error {
 	}
 	return os.WriteFile(filePath, data, 0644)
 }
-
 
 func ClearAll(ramDir, ssdDir string) {
 	os.RemoveAll(ramDir)
