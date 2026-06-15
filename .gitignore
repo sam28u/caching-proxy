@@ -1,0 +1,40 @@
+# Compiled Object files, Static and Dynamic libs (Shared Objects)
+*.o
+*.a
+*.so
+
+# Architecture specific folders/files
+_obj
+_test
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Compiled executables and test binaries
+*.exe
+*.exe~
+*.dll
+*.dylib
+*.test
+*.out
+
+# Project specific binaries
+caching-proxy
+
+# Test coverage profiles
+coverage.out
+coverage.html
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Dependency directories (optional, uncomment if you don't want to commit vendored code)
+# vendor/
