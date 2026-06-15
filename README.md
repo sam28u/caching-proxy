@@ -15,14 +15,14 @@ This proxy utilizes a two-tier caching strategy to ensure maximum speed and reli
 ### The Native Way (Requires Go)
 You can install the proxy globally on your machine using standard Go tools:
 ```bash
-go install [github.com/sam28u/caching-proxy@latest](https://github.com/sam28u/caching-proxy@latest)
+go install https://github.com/sam28u/caching-proxy@latest
 
 ```
 
 ### Build from Source
 
 ```bash
-git clone [https://github.com/sam28u/caching-proxy.git](https://github.com/sam28u/caching-proxy.git)
+git clone https://github.com/sam28u/caching-proxy.git
 cd caching-proxy
 go build -o caching-proxy main.go
 
@@ -33,7 +33,7 @@ go build -o caching-proxy main.go
 Start the proxy by pointing it to your target origin API.
 
 ```bash
-caching-proxy --port 8080 --origin [https://dummyjson.com](https://dummyjson.com)
+caching-proxy --port 8080 --origin https://dummyjson.com
 
 ```
 
@@ -55,7 +55,7 @@ Now, instead of fetching data from `https://dummyjson.com/products` in your fron
 Control exactly how long data stays fresh. When a cached file expires, the proxy automatically deletes it and fetches a fresh payload from the origin server on the next request.
 
 ```bash
-caching-proxy --port 8080 --origin [https://api.example.com](https://api.example.com) --ttl 30m
+caching-proxy --port 8080 --origin https://api.example.com --ttl 30m
 
 ```
 
