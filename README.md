@@ -1,4 +1,3 @@
-
 # Caching Proxy 🚀
 
 A high-performance, multi-tier caching proxy built entirely in Go. Designed for developers building frontend applications, this CLI tool sits between your local environment and remote APIs to eliminate network latency, bypass rate limits, and enable seamless offline development.
@@ -15,9 +14,11 @@ This proxy utilizes a two-tier caching strategy to ensure maximum speed and reli
 ### The Native Way (Requires Go)
 You can install the proxy globally on your machine using standard Go tools:
 ```bash
-go install https://github.com/sam28u/caching-proxy@latest
+go install github.com/sam28u/caching-proxy@latest
 
 ```
+
+*Note: If the command is not found after installation, ensure `$(go env GOPATH)/bin` is in your system PATH.*
 
 ### Build from Source
 
@@ -55,13 +56,13 @@ Now, instead of fetching data from `https://dummyjson.com/products` in your fron
 Control exactly how long data stays fresh. When a cached file expires, the proxy automatically deletes it and fetches a fresh payload from the origin server on the next request.
 
 ```bash
-caching-proxy --port 8080 --origin https://api.example.com --ttl 30m
+caching-proxy --port 8080 --origin https://api.example.com
 
 ```
 
 ### 🧹 Remote Cache Invalidation
 
-Need to flush the cache without shutting down the server? You can trigger a remote wipe via the built-in admin API using `curl`:
+Need to flush the cache while the server is running? You can trigger a remote wipe via the admin API:
 
 ```bash
 curl -X DELETE http://localhost:8080/admin/clear-cache
